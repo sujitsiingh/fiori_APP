@@ -1,0 +1,122 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:form="sap.ui.layout.form" xmlns:tnt="sap.tnt" controllerName="app001.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m">
+    <NavContainer id="_IDGenNavContainer" >
+        <Page id="page" title="{i18n>title}">
+            <!-- <Text id="_IDGenText" text="Hellow"></Text> -->
+            <tnt:ToolHeader id="_IDGenToolHeader" >
+                <!-- Hamburger menu on the left, then a text for header -->
+                <Button id="_IDGenButton" icon="sap-icon://menu2" type="Default" />
+                <ToolbarSpacer id="_IDGenToolbarSpacer" />  
+                <Text id="_IDGenText" text="Login Page" />
+                <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+                <Button id="_IDGenButton1" text="Theme" />
+            </tnt:ToolHeader>
+
+            <content>
+                <!-- VBox for login username and pwd {label and input}  -->
+                <VBox id="_IDGenVBox" class="loginForm" fitContainer="true">
+                    <form:SimpleForm id="_IDGenSimpleForm" title="Login" editable="true" layout="ResponsiveGridLayout" >
+                        <Label id="_IDGenLabel" text="Username" />
+                        <Input id="_IDGenInput" xmlns="sap.m" placeholder="Enter your username" />
+                        <Label id="_IDGenLabel1" text="Password" />
+                        <Input id="_IDGenInput1" xmlns="sap.m" type="Password" placeholder="Enter your password" />
+
+                        <Button id="_IDGenButton2" text="Login" type="Emphasized" press=".loginButton" />
+                    </form:SimpleForm>
+                </VBox>
+            </content>
+
+
+            <footer>
+                <Bar id="_IDGenBar" >
+                    <contentLeft><Text id="_IDGenText1" text="Copyright@SKS"></Text></contentLeft>
+                    <contentRight><Text id="_IDGenText2" text="SKS"></Text></contentRight>
+                </Bar>
+            </footer>
+        </Page>
+
+
+        <!-- { DASHBOARD PAGE } -->
+        <Page id="dashBoard" title="{i18n>title}" showNavButton="true" navButtonPress=".onBack">
+            <customHeader>
+                <Bar id="_IDGenBar2" >
+                    <contentLeft>
+                        <Button id="_IDGenButton4" text="myProfile" type="Ghost" press=".onProfile"></Button>
+                        <Button id="_IDGenButton5" text="About" type="Transparent" press=".onAbout"></Button>
+                        <Button id="_IDGenButton6" text="TO-DO List" type="Transparent" press=".onOpenToDos"></Button>
+                    </contentLeft>
+
+                    <contentMiddle>
+                        <Text id="_IDGenText3" text="Dashboard"></Text>
+                    </contentMiddle>
+
+                    <contentRight>
+                        <Button id="_IDGenButton3" text="{user>/name}" type="Up" press=".onBack"></Button>
+                        <MenuButton id="_IDGenMenuButton" text="Theme" type="Transparent" buttonMode="Split">
+                            <menu>
+                                <Menu id="_IDGenMenu" itemSelected=".onMenuItem">
+                                    <items>
+                                        <!-- <MenuItem id="_IDGenMenuItem" text="Preferences">
+                                            <customData>
+                                                <core:CustomData key="action" value="onPref"></core:CustomData>
+                                            </customData>
+                                        </MenuItem> -->
+                                        <MenuItem id="_IDGenMenuItem1" text="Morning Horizon">
+                                            <customData>
+                                                <core:CustomData key="action" value="onThemeMH"></core:CustomData>
+                                            </customData>
+                                        </MenuItem>
+                                        <MenuItem id="_IDGenMenuItem2" text="Evening Horizon (dark)">
+                                            <customData>
+                                                <core:CustomData key="action1" value="onThemeEve"></core:CustomData>
+                                            </customData>
+                                        </MenuItem>
+                                        <MenuItem id="_IDGenMenuItem3" text="Quartz Light">
+                                            <customData>
+                                                <core:CustomData key="action2" value="onThemeQL"></core:CustomData>
+                                            </customData>
+                                        </MenuItem>
+                                        <MenuItem id="_IDGenMenuItem4" text="Quartz Dark">
+                                            <customData>
+                                                <core:CustomData key="action3" value="onThemeQD"></core:CustomData>
+                                            </customData>
+                                        </MenuItem>
+                                    </items>
+                                </Menu>
+                            </menu>
+                        </MenuButton>
+                    </contentRight>
+                </Bar>
+            </customHeader>
+
+            <footer>
+                <Bar id="_IDGenBar1" >
+                    <contentLeft><Text id="_IDGenText5" text="Copyright@SKS"></Text></contentLeft>
+                    <contentRight><Text id="_IDGenText6" text="SKS"></Text></contentRight>
+                </Bar>
+            </footer>
+
+        </Page>
+
+
+        <!-- { TO-DO LIST PAGE } -->
+        <Page id="todoPage" title="{i18n>title}" showNavButton="true" navButtonPress=".onBackToDashboard">
+            <subHeader>
+                <Bar id="_IDGenBar3" >
+                    <contentLeft>
+                        <SearchField id="_IDGenSearchField" width="18rem" liveChange=".onTodoSearch" placeholder="To-do Searching.." />
+                    </contentLeft>
+
+                    <contentRight>
+                        <Button id="_IDGenButton7" icon="sap-icon://add" text="Add" press=".onAddTodo"></Button>
+                        <Button id="_IDGenButton8" icon="sap-icon://delete" text="Delete" press=".onDeleteTodo"></Button>
+                    </contentRight>
+                </Bar>
+            </subHeader>
+
+            <content></content>
+        </Page>
+
+    </NavContainer>
+</mvc:View>
